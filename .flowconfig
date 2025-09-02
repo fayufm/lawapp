@@ -1,0 +1,15 @@
+[ignore]
+.*/node_modules/.*
+.*/expo-updates/.*
+.*\.flow$
+
+[include]
+
+[libs]
+
+[lints]
+
+[options]
+emoji=true
+
+[strict]

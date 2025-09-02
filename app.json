@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "法咨",
+    "slug": "lawapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/51.png",
+    "userInterfaceStyle": "light",
+    "scheme": "lawapp",
+    "splash": {
+      "image": "./assets/51.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/51.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.lawapp.mobile",
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE"
+      ],
+      "networkSecurityConfig": {
+        "cleartextTrafficPermitted": true
+      }
+    },
+    "web": {
+      "favicon": "./assets/51-ico.ico",
+      "bundler": "metro"
+    },
+    "updates": {
+      "enabled": false,
+      "checkAutomatically": "NEVER",
+      "fallbackToCacheTimeout": 0,
+      "url": null,
+      "requestHeaders": {}
+    },
+    "runtimeVersion": {
+      "policy": "nativeVersion"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "此应用需要位置权限来查找附近的律师。"
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/51.png",
+          "color": "#ffffff"
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}
