@@ -9,7 +9,10 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Card, LoadingSpinner, EmptyState, Button } from '../components/common';
+import Card from '../components/common/Card';
+import LoadingSpinner from '../components/common/LoadingSpinner';
+import EmptyState from '../components/common/EmptyState';
+import Button from '../components/common/Button';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS, URGENCY_LEVELS } from '../constants';
 import { useAuth } from '../contexts/AuthContext';
 import { consultationService } from '../services/api';

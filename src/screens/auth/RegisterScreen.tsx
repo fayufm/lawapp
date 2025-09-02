@@ -509,6 +509,25 @@ export default function RegisterScreen({ navigation }: any) {
             style={styles.registerButton}
           />
 
+          <View style={styles.agreementContainer}>
+            <Text style={styles.agreementText}>
+              注册即表示您同意我们的
+              <Text 
+                style={styles.agreementLink}
+                onPress={() => navigation.navigate('TermsOfService')}
+              >
+                用户协议
+              </Text>
+              和
+              <Text 
+                style={styles.agreementLink}
+                onPress={() => navigation.navigate('PrivacyPolicy')}
+              >
+                隐私政策
+              </Text>
+            </Text>
+          </View>
+
           <Button
             title="已有账号？立即登录"
             onPress={() => navigation.navigate('Login')}
@@ -688,5 +707,21 @@ const styles = StyleSheet.create({
   },
   removeButton: {
     padding: SPACING.xs,
+  },
+  agreementContainer: {
+    marginTop: SPACING.lg,
+    marginBottom: SPACING.md,
+    paddingHorizontal: SPACING.sm,
+  },
+  agreementText: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.text.secondary,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  agreementLink: {
+    color: COLORS.primary,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
 });

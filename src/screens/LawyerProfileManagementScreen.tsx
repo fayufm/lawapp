@@ -9,7 +9,10 @@ import {
   Switch,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Input, Button, Card, LoadingSpinner } from '../components/common';
+import Input from '../components/common/Input';
+import Button from '../components/common/Button';
+import Card from '../components/common/Card';
+import LoadingSpinner from '../components/common/LoadingSpinner';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS, LAWYER_SPECIALTIES } from '../constants';
 import { useAuth } from '../contexts/AuthContext';
 import { lawyerService } from '../services/api';

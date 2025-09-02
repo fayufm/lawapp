@@ -5,7 +5,25 @@ module.exports = function(api) {
       'babel-preset-expo'
     ],
     plugins: [
-      'react-native-reanimated/plugin'
+      'react-native-reanimated/plugin',
+      [
+        'module-resolver',
+        {
+          root: ['./src'],
+          alias: {
+            '@': './src',
+            '@components': './src/components',
+            '@screens': './src/screens',
+            '@services': './src/services',
+            '@utils': './src/utils',
+            '@hooks': './src/hooks',
+            '@types': './src/types',
+            '@constants': './src/constants',
+            '@contexts': './src/contexts',
+            '@navigation': './src/navigation',
+          },
+        },
+      ],
     ]
   };
 };

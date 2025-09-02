@@ -8,7 +8,8 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Input, Button } from '../components/common';
+import Input from '../components/common/Input';
+import Button from '../components/common/Button';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS, LAWYER_SPECIALTIES, URGENCY_LEVELS } from '../constants';
 import { useAuth } from '../contexts/AuthContext';
 import { consultationService } from '../services/api';

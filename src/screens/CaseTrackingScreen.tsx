@@ -9,7 +9,9 @@ import {
   RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Button, EmptyState, LawyerSelectionModal } from '../components/common';
+import Button from '../components/common/Button';
+import EmptyState from '../components/common/EmptyState';
+import LawyerSelectionModal from '../components/common/LawyerSelectionModal';
 import type { LawyerInfo } from '../components/common/LawyerSelectionModal';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
 import { NavigationProps } from '../types';

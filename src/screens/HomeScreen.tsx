@@ -13,7 +13,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../contexts/AuthContext';
 import { LawyerProfile, ConsultationRequest, TabNavigationProps } from '../types';
 import { LawyerCard } from '../components/lawyer';
-import { Card } from '../components/common';
+import Button from '../components/common/Button';
+import Card from '../components/common/Card';
+import LoadingSpinner from '../components/common/LoadingSpinner';
+import EmptyState from '../components/common/EmptyState';
 import { COLORS, FONT_SIZES, SPACING } from '../constants';
 import { lawyerService, consultationService } from '../services/api';
 
@@ -164,37 +167,37 @@ export default function HomeScreen({ navigation }: TabNavigationProps<'Home'>) {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>找律师</Text>
-        <Text style={styles.subtitle}>专业律师为您提供法律服务</Text>
+        <Text style={styles.title}>接单中心</Text>
+        <Text style={styles.subtitle}>发现新的委托机会，拓展业务</Text>
       </View>
 
       <View style={styles.quickActions}>
         <TouchableOpacity 
           style={styles.actionButton}
-          onPress={() => navigation.navigate('Search', undefined)}
+          onPress={() => navigation.navigate('AvailableCommissions')}
         >
-          <Ionicons name="search" size={24} color="#2196F3" />
-          <Text style={styles.actionText}>搜索律师</Text>
+          <Ionicons name="briefcase" size={24} color="#2196F3" />
+          <Text style={styles.actionText}>可接委托</Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
           style={styles.actionButton}
-          onPress={() => navigation.navigate('CreateConsultation')}
+          onPress={() => navigation.navigate('LawyerAnalytics', undefined)}
         >
-          <Ionicons name="add-circle" size={24} color="#2196F3" />
-          <Text style={styles.actionText}>发布需求</Text>
+          <Ionicons name="analytics" size={24} color="#2196F3" />
+          <Text style={styles.actionText}>数据分析</Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
           style={styles.actionButton}
-          onPress={handleNearbyLawyers}
+          onPress={() => navigation.navigate('LawyerReviews', { lawyerId: 'current_lawyer', lawyerName: '我的评价' })}
         >
-          <Ionicons name="location" size={24} color="#2196F3" />
-          <Text style={styles.actionText}>附近律师</Text>
+          <Ionicons name="star" size={24} color="#2196F3" />
+          <Text style={styles.actionText}>客户评价</Text>
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.sectionTitle}>推荐律师</Text>
+      <Text style={styles.sectionTitle}>最新委托</Text>
       
       <FlatList
         data={lawyers}

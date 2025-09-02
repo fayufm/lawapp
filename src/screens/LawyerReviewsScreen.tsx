@@ -11,7 +11,10 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Card, LoadingSpinner, EmptyState, Button } from '../components/common';
+import Card from '../components/common/Card';
+import LoadingSpinner from '../components/common/LoadingSpinner';
+import EmptyState from '../components/common/EmptyState';
+import Button from '../components/common/Button';
 import { COLORS, FONT_SIZES, SPACING } from '../constants';
 import { NavigationProps } from '../types/navigation';
 import { getStarRating } from '../utils';

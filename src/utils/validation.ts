@@ -1,11 +1,11 @@
 // 数据验证工具函数
 
-export interface ValidationRule {
+export interface ValidationRule<T = string | number | boolean> {
   required?: boolean;
   minLength?: number;
   maxLength?: number;
   pattern?: RegExp;
-  custom?: (value: any) => boolean | string;
+  custom?: (value: T) => boolean | string;
 }
 
 export interface ValidationResult {
@@ -28,7 +28,10 @@ export const LICENSE_REGEX = /^[A-Z]\d{8}$/;
 /**
  * 验证单个字段
  */
-export const validateField = (value: any, rules: ValidationRule): ValidationResult => {
+export const validateField = <T extends string | number | boolean>(
+  value: T | null | undefined, 
+  rules: ValidationRule<T>
+): ValidationResult => {
   const errors: string[] = [];
 
   // 必填验证
@@ -76,15 +79,15 @@ export const validateField = (value: any, rules: ValidationRule): ValidationResu
 /**
  * 验证表单数据
  */
-export const validateForm = (
-  data: Record<string, any>,
-  rules: Record<string, ValidationRule>
+export const validateForm = <T extends Record<string, unknown>>(
+  data: T,
+  rules: Record<keyof T, ValidationRule>
 ): { isValid: boolean; errors: Record<string, string[]> } => {
   const errors: Record<string, string[]> = {};
   let isValid = true;
 
   Object.keys(rules).forEach(field => {
-    const fieldResult = validateField(data[field], rules[field]);
+    const fieldResult = validateField(data[field] as string | number | boolean, rules[field]);
     if (!fieldResult.isValid) {
       errors[field] = fieldResult.errors;
       isValid = false;

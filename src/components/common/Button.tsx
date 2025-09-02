@@ -21,7 +21,7 @@ interface ButtonProps {
   icon?: React.ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({
+const Button: React.FC<ButtonProps> = ({
   title,
   onPress,
   variant = 'primary',
@@ -154,3 +154,5 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
 });
+
+export default Button;

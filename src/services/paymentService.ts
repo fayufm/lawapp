@@ -1,6 +1,8 @@
 // 支付服务 - 后付费模式 (预留接口，待支付资质申请后实现)
 // TODO: 集成微信支付和支付宝后替换模拟实现
 
+import { PaymentSchedule, PaymentRequest, PaymentResult } from '../types/commission';
+
 export interface PaymentOrder {
   id: string;
   userId: string;
@@ -218,6 +220,38 @@ class PaymentService {
 
   private generateId(): string {
     return `pay_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  }
+
+  // 委托支付相关方法
+  async getPaymentSchedule(paymentScheduleId: string): Promise<PaymentSchedule> {
+    // TODO: 实现真实API调用
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const mockPayment: PaymentSchedule = {
+          id: paymentScheduleId,
+          agreementId: 'agreement1',
+          amount: 4000,
+          dueDate: new Date('2025-09-03'),
+          type: 'advance',
+          description: '预付款（50%）',
+          status: 'pending',
+        };
+        resolve(mockPayment);
+      }, 800);
+    });
+  }
+
+  async processPayment(paymentRequest: PaymentRequest): Promise<PaymentResult> {
+    // TODO: 实现真实支付逻辑
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const result: PaymentResult = {
+          success: true,
+          transactionId: `txn_${Date.now()}`,
+        };
+        resolve(result);
+      }, 2000);
+    });
   }
 }
 

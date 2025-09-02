@@ -10,7 +10,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LawyerProfile, NavigationProps } from '../types';
-import { Button, LoadingSpinner } from '../components/common';
+import Button from '../components/common/Button';
+import LoadingSpinner from '../components/common/LoadingSpinner';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
 import { formatPhoneNumber, getStarRating } from '../utils';
 import { openLocationWithAppSelector } from '../utils/mapUtils';

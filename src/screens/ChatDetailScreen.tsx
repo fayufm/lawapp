@@ -11,7 +11,11 @@ import {
   TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Input, Button, LoadingSpinner, MessageToolbar, MessageRenderer } from '../components/common';
+import Input from '../components/common/Input';
+import Button from '../components/common/Button';
+import LoadingSpinner from '../components/common/LoadingSpinner';
+import MessageToolbar from '../components/common/MessageToolbar';
+import MessageRenderer from '../components/common/MessageRenderer';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
 import { messageService } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';

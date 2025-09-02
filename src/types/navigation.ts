@@ -86,7 +86,7 @@ export type RootStackParamList = {
   LawyerAnalytics: undefined;
   AdvancedSearch: undefined;
   PrivacyPolicy: undefined;
-  UserAgreement: undefined;
+  TermsOfService: undefined;
   LawyerReviews: {
     lawyerId: string;
     lawyerName: string;
@@ -104,6 +104,42 @@ export type RootStackParamList = {
     lawyerName: string;
     attachments: any[];
   };
+  
+  // 委托相关页面
+  Commission: undefined;
+  CreateCommission: undefined;
+  CommissionDetail: {
+    commissionId: string;
+  };
+  AvailableCommissions: undefined;
+  LawyerBidding: {
+    commissionId: string;
+  };
+  CommissionAgreement: {
+    agreementId: string;
+  };
+  CommissionProgress: {
+    commissionId: string;
+  };
+  Payment: {
+    paymentScheduleId: string;
+  };
+  
+  // 社区相关页面
+  Community: {
+    communityType: 'lawyer' | 'client' | 'common';
+    communityName: string;
+  };
+  CreatePost: {
+    communityType: 'lawyer' | 'client' | 'common';
+  };
+  PostDetail: {
+    postId: string;
+    post?: any; // CommunityPost type
+  };
+  
+  // 用户手册
+  UserManual: undefined;
 };
 
 export type TabParamList = {
@@ -115,6 +151,7 @@ export type TabParamList = {
       longitude: number;
     };
   } | undefined;
+  Commission: undefined;
   Chat: undefined;
   Profile: undefined;
 };

@@ -10,7 +10,9 @@ import {
 } from 'react-native';
 import { NotificationCompat } from '../utils/notificationCompat';
 import { Ionicons } from '@expo/vector-icons';
-import { Card, Button, LoadingSpinner } from '../components/common';
+import Card from '../components/common/Card';
+import Button from '../components/common/Button';
+import LoadingSpinner from '../components/common/LoadingSpinner';
 import { COLORS, FONT_SIZES, SPACING } from '../constants';
 import { NavigationProps } from '../types';
 import { useAuth } from '../contexts/AuthContext';

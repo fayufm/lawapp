@@ -8,7 +8,7 @@ interface LoadingSpinnerProps {
   color?: string;
 }
 
-export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
+const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   size = 'large',
   text,
   color = COLORS.primary,
@@ -35,3 +35,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+
+export default LoadingSpinner;

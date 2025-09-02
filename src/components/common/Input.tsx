@@ -19,7 +19,7 @@ interface InputProps extends TextInputProps {
   containerStyle?: ViewStyle;
 }
 
-export const Input: React.FC<InputProps> = ({
+const Input: React.FC<InputProps> = ({
   label,
   error,
   leftIcon,
@@ -116,3 +116,5 @@ const styles = StyleSheet.create({
     marginTop: SPACING.xs,
   },
 });
+
+export default Input;

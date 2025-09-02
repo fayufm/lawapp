@@ -22,7 +22,7 @@ interface MessageToolbarProps {
   onSendGif: (gifUrl: string) => void;
 }
 
-export const MessageToolbar: React.FC<MessageToolbarProps> = ({
+const MessageToolbar: React.FC<MessageToolbarProps> = ({
   visible,
   onClose,
   onSendLink,
@@ -387,3 +387,5 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+export default MessageToolbar;

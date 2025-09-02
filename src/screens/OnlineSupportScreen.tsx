@@ -12,7 +12,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
-import { Card, ImagePickerModal } from '../components/common';
+import Card from '../components/common/Card';
+import ImagePickerModal from '../components/common/ImagePickerModal';
 import { formatTime } from '../utils';
 import { useToast } from '../contexts/ToastContext';
 import { PermissionManager } from '../utils/permissionManager';

@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LawyerProfile } from '../../types';
-import { Card } from '../common';
+import Card from '../common/Card';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../../constants';
 import { formatPrice } from '../../utils';
 
@@ -11,9 +11,29 @@ interface LawyerCardProps {
   onPress: (lawyer: LawyerProfile) => void;
 }
 
-export const LawyerCard: React.FC<LawyerCardProps> = ({ lawyer, onPress }) => {
+export const LawyerCard: React.FC<LawyerCardProps> = React.memo(({ lawyer, onPress }) => {
+  const handlePress = useCallback(() => {
+    onPress(lawyer);
+  }, [lawyer, onPress]);
+
+  const displaySpecialties = useMemo(() => {
+    return lawyer.specialties.slice(0, 3);
+  }, [lawyer.specialties]);
+
+  const remainingSpecialtiesCount = useMemo(() => {
+    return lawyer.specialties.length > 3 ? lawyer.specialties.length - 3 : 0;
+  }, [lawyer.specialties.length]);
+
+  const formattedPrice = useMemo(() => {
+    return formatPrice(lawyer.hourlyRate);
+  }, [lawyer.hourlyRate]);
+
+  const locationText = useMemo(() => {
+    return `${lawyer.location.city} · ${lawyer.location.district}`;
+  }, [lawyer.location.city, lawyer.location.district]);
+
   return (
-    <TouchableOpacity onPress={() => onPress(lawyer)} activeOpacity={0.8}>
+    <TouchableOpacity onPress={handlePress} activeOpacity={0.8}>
       <Card style={styles.card}>
         <View style={styles.header}>
           <View style={styles.avatar}>
@@ -29,7 +49,7 @@ export const LawyerCard: React.FC<LawyerCardProps> = ({ lawyer, onPress }) => {
             </View>
             <Text style={styles.firm} numberOfLines={1}>{lawyer.firm}</Text>
             <Text style={styles.location}>
-              {lawyer.location.city} · {lawyer.location.district}
+              {locationText}
             </Text>
           </View>
           
@@ -40,30 +60,30 @@ export const LawyerCard: React.FC<LawyerCardProps> = ({ lawyer, onPress }) => {
         </View>
         
         <View style={styles.specialties}>
-          {lawyer.specialties.slice(0, 3).map((specialty, index) => (
+          {displaySpecialties.map((specialty, index) => (
             <View key={index} style={styles.specialtyTag}>
               <Text style={styles.specialtyText}>{specialty}</Text>
             </View>
           ))}
-          {lawyer.specialties.length > 3 && (
+          {remainingSpecialtiesCount > 0 && (
             <Text style={styles.moreSpecialties}>
-              +{lawyer.specialties.length - 3}
+              +{remainingSpecialtiesCount}
             </Text>
           )}
         </View>
         
         <View style={styles.footer}>
           <Text style={styles.experience}>{lawyer.experience}年经验</Text>
-          <Text style={styles.price}>{formatPrice(lawyer.hourlyRate)}/小时</Text>
+          <Text style={styles.price}>{formattedPrice}/小时</Text>
         </View>
       </Card>
     </TouchableOpacity>
   );
-};
+});
 
 const styles = StyleSheet.create({
   card: {
-    marginBottom: SPACING.md,
+    marginBottom: 0,
   },
   header: {
     flexDirection: 'row',

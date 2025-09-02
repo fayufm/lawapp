@@ -11,7 +11,7 @@ import { errorLogger } from './src/utils/errorLogger';
 import { networkMonitor } from './src/utils/networkMonitor';
 import { advancedErrorTracker } from './src/utils/advancedErrorTracker';
 import { detailedDiagnostics } from './src/utils/detailedDiagnostics';
-import { ErrorBoundary } from './src/components/common';
+import ErrorBoundary from './src/components/common/ErrorBoundary';
 import AppNavigator from './src/navigation/AppNavigator';
 
 // 验证 Expo Go 修复状态

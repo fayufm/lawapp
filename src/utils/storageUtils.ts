@@ -1,6 +1,13 @@
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+// 缓存项接口
+interface CacheItem<T> {
+  data: T;
+  timestamp: number;
+  ttl: number;
+}
+
 // 安全存储管理器
 export class SecureStorageManager {
   private static instance: SecureStorageManager;
@@ -153,7 +160,7 @@ export class LocalStorageManager {
   }
 
   // 获取所有键
-  async getAllKeys(): Promise<string[]> {
+  async getAllKeys(): Promise<readonly string[]> {
     try {
       return await AsyncStorage.getAllKeys();
     } catch (error) {
@@ -163,8 +170,8 @@ export class LocalStorageManager {
   }
 
   // 批量操作
-  async setMultiple(keyValuePairs: Array<[string, any]>): Promise<void> {
-    const pairs = keyValuePairs.map(([key, value]: [string, any]) => [key, JSON.stringify(value)]);
+  async setMultiple(keyValuePairs: Array<[string, unknown]>): Promise<void> {
+    const pairs: [string, string][] = keyValuePairs.map(([key, value]) => [key, JSON.stringify(value)]);
     await AsyncStorage.multiSet(pairs);
   }
 
@@ -192,7 +199,7 @@ export class LocalStorageManager {
 // 缓存管理器
 export class CacheManager {
   private static instance: CacheManager;
-  private cache: Map<string, { data: any; timestamp: number; ttl: number }> = new Map();
+  private cache: Map<string, CacheItem<unknown>> = new Map();
   private storage: LocalStorageManager;
 
   private constructor() {
@@ -208,7 +215,7 @@ export class CacheManager {
   }
 
   // 设置缓存
-  async set(key: string, data: any, ttl: number = 300000): Promise<void> {
+  async set<T>(key: string, data: T, ttl: number = 300000): Promise<void> {
     const cacheItem = {
       data,
       timestamp: Date.now(),
@@ -227,7 +234,7 @@ export class CacheManager {
 
     // 如果内存中没有，尝试从本地存储加载
     if (!cacheItem) {
-      const storedItem = await this.storage.getItem<{ data: any; timestamp: number; ttl: number }>(`cache_${key}`);
+      const storedItem = await this.storage.getItem<CacheItem<T>>(`cache_${key}`);
       if (storedItem) {
         cacheItem = storedItem;
         this.cache.set(key, cacheItem);

@@ -9,7 +9,8 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Button, Input } from '../components/common';
+import Button from '../components/common/Button';
+import Input from '../components/common/Input';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
 import { NavigationProps } from '../types';
 import { useToast } from '../contexts/ToastContext';
@@ -391,7 +392,7 @@ export default function HelpCenterScreen({ navigation }: NavigationProps<'HelpCe
         
         <TouchableOpacity 
           style={styles.guideItem}
-          onPress={() => Linking.openURL('https://www.xieshuoxing.vip/manual')}
+          onPress={() => navigation.navigate('UserManual')}
         >
           <Ionicons name="document-text-outline" size={20} color={COLORS.text.secondary} />
           <Text style={styles.guideText}>用户手册</Text>
@@ -400,7 +401,7 @@ export default function HelpCenterScreen({ navigation }: NavigationProps<'HelpCe
         
         <TouchableOpacity 
           style={styles.guideItem}
-          onPress={() => Linking.openURL('https://www.lawapp.com/privacy')}
+          onPress={() => navigation.navigate('PrivacyPolicy')}
         >
           <Ionicons name="shield-checkmark-outline" size={20} color={COLORS.text.secondary} />
           <Text style={styles.guideText}>隐私政策</Text>
@@ -409,7 +410,7 @@ export default function HelpCenterScreen({ navigation }: NavigationProps<'HelpCe
         
         <TouchableOpacity 
           style={styles.guideItem}
-          onPress={() => Linking.openURL('https://www.lawapp.com/terms')}
+          onPress={() => navigation.navigate('TermsOfService')}
         >
           <Ionicons name="document-outline" size={20} color={COLORS.text.secondary} />
           <Text style={styles.guideText}>用户协议</Text>

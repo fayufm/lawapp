@@ -1,5 +1,6 @@
 // 类型定义文件
 export * from './navigation';
+export * from './community';
 export interface User {
   id: string;
   email: string;

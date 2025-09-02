@@ -19,6 +19,14 @@ import {
   LawyerProfileManagementScreen,
   ConsultationRequestsScreen,
   CreateConsultationScreen,
+  CommissionScreen,
+  CommissionDetailScreen,
+  CreateCommissionScreen,
+  AvailableCommissionsScreen,
+  LawyerBiddingScreen,
+  CommissionAgreementScreen,
+  CommissionProgressScreen,
+  PaymentScreen,
 } from '../screens';
 import PersonalInfoScreen from '../screens/PersonalInfoScreen';
 import SettingsScreen from '../screens/SettingsScreen';
@@ -34,7 +42,7 @@ import NotificationManagementScreen from '../screens/NotificationManagementScree
 import LawyerAnalyticsScreen from '../screens/LawyerAnalyticsScreen';
 import AdvancedSearchScreen from '../screens/AdvancedSearchScreen';
 import PrivacyPolicyScreen from '../screens/PrivacyPolicyScreen';
-import UserAgreementScreen from '../screens/UserAgreementScreen';
+import TermsOfServiceScreen from '../screens/TermsOfServiceScreen';
 import LawyerReviewsScreen from '../screens/LawyerReviewsScreen';
 import FirmDetailScreen from '../screens/FirmDetailScreen';
 import LawyerAttachmentsScreen from '../screens/LawyerAttachmentsScreen';
@@ -43,6 +51,10 @@ import VerifyResetCodeScreen from '../screens/auth/VerifyResetCodeScreen';
 import ResetPasswordScreen from '../screens/auth/ResetPasswordScreen';
 import CaseTrackingScreen from '../screens/CaseTrackingScreen';
 import AddCaseScreen from '../screens/AddCaseScreen';
+import CommunityScreen from '../screens/CommunityScreen';
+import CreatePostScreen from '../screens/CreatePostScreen';
+import PostDetailScreen from '../screens/PostDetailScreen';
+import UserManualScreen from '../screens/UserManualScreen';
 
 const Stack = createStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -60,6 +72,8 @@ const TabNavigator = () => {
             iconName = focused ? 'home' : 'home-outline';
           } else if (route.name === 'Search') {
             iconName = focused ? 'search' : 'search-outline';
+          } else if (route.name === 'Commission') {
+            iconName = focused ? 'briefcase' : 'briefcase-outline';
           } else if (route.name === 'Chat') {
             iconName = focused ? 'chatbubbles' : 'chatbubbles-outline';
           } else if (route.name === 'Profile') {
@@ -75,18 +89,25 @@ const TabNavigator = () => {
         headerShown: false,
       })}
     >
-      <Tab.Screen 
-        name="Home" 
-        component={HomeScreen} 
-        options={{ title: user?.userType === 'lawyer' ? '接单中心' : '找律师' }}
-      />
       {user?.userType === 'client' && (
         <Tab.Screen 
           name="Search" 
           component={SearchScreen} 
-          options={{ title: '搜索' }}
+          options={{ title: '找律师' }}
         />
       )}
+      {user?.userType === 'lawyer' && (
+        <Tab.Screen 
+          name="Home" 
+          component={HomeScreen} 
+          options={{ title: '接单中心' }}
+        />
+      )}
+      <Tab.Screen 
+        name="Commission" 
+        component={CommissionScreen} 
+        options={{ title: '委托' }}
+      />
       <Tab.Screen 
         name="Chat" 
         component={ChatScreen} 
@@ -133,12 +154,24 @@ export default function AppNavigator() {
             <Stack.Screen name="LawyerAnalytics" component={LawyerAnalyticsScreen} />
             <Stack.Screen name="AdvancedSearch" component={AdvancedSearchScreen} />
             <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
-            <Stack.Screen name="UserAgreement" component={UserAgreementScreen} />
+            <Stack.Screen name="TermsOfService" component={TermsOfServiceScreen} />
             <Stack.Screen name="LawyerReviews" component={LawyerReviewsScreen} />
             <Stack.Screen name="FirmDetail" component={FirmDetailScreen} />
             <Stack.Screen name="LawyerAttachments" component={LawyerAttachmentsScreen} />
             <Stack.Screen name="CaseTracking" component={CaseTrackingScreen} />
             <Stack.Screen name="AddCase" component={AddCaseScreen} />
+            <Stack.Screen name="Community" component={CommunityScreen} />
+            <Stack.Screen name="CreatePost" component={CreatePostScreen} />
+            <Stack.Screen name="PostDetail" component={PostDetailScreen} />
+            <Stack.Screen name="Commission" component={CommissionScreen} />
+            <Stack.Screen name="CommissionDetail" component={CommissionDetailScreen} />
+            <Stack.Screen name="CreateCommission" component={CreateCommissionScreen} />
+            <Stack.Screen name="AvailableCommissions" component={AvailableCommissionsScreen} />
+            <Stack.Screen name="LawyerBidding" component={LawyerBiddingScreen} />
+            <Stack.Screen name="CommissionAgreement" component={CommissionAgreementScreen} />
+            <Stack.Screen name="CommissionProgress" component={CommissionProgressScreen} />
+            <Stack.Screen name="Payment" component={PaymentScreen} />
+            <Stack.Screen name="UserManual" component={UserManualScreen} />
           </>
         ) : (
           <>

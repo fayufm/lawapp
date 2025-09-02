@@ -201,6 +201,7 @@ export const SPACING = {
 
 // 圆角
 export const BORDER_RADIUS = {
+  xs: 2,
   sm: 4,
   md: 8,
   lg: 12,

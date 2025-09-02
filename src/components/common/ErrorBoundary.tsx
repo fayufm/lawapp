@@ -1,6 +1,6 @@
 import React, { Component, ReactNode } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { Button } from './Button';
+import Button from './Button';
 import { COLORS, FONT_SIZES, SPACING } from '../../constants';
 
 interface ErrorBoundaryState {
@@ -13,7 +13,7 @@ interface ErrorBoundaryProps {
   fallback?: ReactNode;
 }
 
-export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
@@ -82,3 +82,5 @@ const styles = StyleSheet.create({
     minWidth: 120,
   },
 });
+
+export default ErrorBoundary;

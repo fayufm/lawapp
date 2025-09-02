@@ -34,7 +34,14 @@
         "READ_EXTERNAL_STORAGE"
       ],
       "networkSecurityConfig": {
-        "cleartextTrafficPermitted": true
+        "cleartextTrafficPermitted": false,
+        "domain": [
+          {
+            "name": "localhost",
+            "includeSubdomains": false,
+            "cleartextTrafficPermitted": true
+          }
+        ]
       }
     },
     "web": {

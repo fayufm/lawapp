@@ -91,6 +91,25 @@ export default function LoginScreen({ navigation }: any) {
           variant="text"
           style={styles.registerButton}
         />
+        
+        <View style={styles.agreementContainer}>
+          <Text style={styles.agreementText}>
+            使用本应用即表示您同意我们的
+            <Text 
+              style={styles.agreementLink}
+              onPress={() => navigation.navigate('TermsOfService')}
+            >
+              用户协议
+            </Text>
+            和
+            <Text 
+              style={styles.agreementLink}
+              onPress={() => navigation.navigate('PrivacyPolicy')}
+            >
+              隐私政策
+            </Text>
+          </Text>
+        </View>
       </View>
     </KeyboardAvoidingView>
   );
@@ -138,5 +157,20 @@ const styles = StyleSheet.create({
   },
   registerButton: {
     marginTop: SPACING.md,
+  },
+  agreementContainer: {
+    marginTop: SPACING.lg,
+    paddingHorizontal: SPACING.sm,
+  },
+  agreementText: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.text.secondary,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  agreementLink: {
+    color: COLORS.primary,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
 });

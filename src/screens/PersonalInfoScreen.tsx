@@ -10,7 +10,11 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { NavigationProps } from '../types';
-import { Input, Button, Card, LoadingSpinner, ImagePickerModal } from '../components/common';
+import Input from '../components/common/Input';
+import Button from '../components/common/Button';
+import Card from '../components/common/Card';
+import LoadingSpinner from '../components/common/LoadingSpinner';
+import ImagePickerModal from '../components/common/ImagePickerModal';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
 import { useAuth } from '../contexts/AuthContext';
 import { DataPersistence } from '../utils/storageUtils';

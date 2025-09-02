@@ -123,7 +123,6 @@ export default function ProfileScreen({ navigation }: TabNavigationProps<'Profil
     );
   } else {
     menuItems.unshift(
-      { icon: 'time-outline', title: '我的咨询', onPress: handleMyConsultations },
       { icon: 'bookmark-outline', title: '收藏的律师', onPress: handleFavoriteLawyers },
       { icon: 'folder-outline', title: '案件跟踪', onPress: handleCaseTracking },
       { icon: 'search-outline', title: '高级搜索', onPress: handleAdvancedSearch }

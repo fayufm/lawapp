@@ -10,7 +10,8 @@ import {
   Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Button, Input } from '../components/common';
+import Button from '../components/common/Button';
+import Input from '../components/common/Input';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
 import { NavigationProps } from '../types';
 import { CaseInfo } from '../types/case';

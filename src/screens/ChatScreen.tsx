@@ -6,12 +6,16 @@ import {
   FlatList,
   TouchableOpacity,
   RefreshControl,
+  Alert,
+  Animated,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { LoadingSpinner, EmptyState } from '../components/common';
+import { useAuth } from '../contexts/AuthContext';
+import LoadingSpinner from '../components/common/LoadingSpinner';
+import EmptyState from '../components/common/EmptyState';
+import { CommunityCard } from '../components/social/CommunityCard';
 import { COLORS, FONT_SIZES, SPACING, BORDER_RADIUS } from '../constants';
 import { messageService } from '../services/api';
-import { useAuth } from '../contexts/AuthContext';
 import { formatTime } from '../utils';
 import { TabNavigationProps } from '../types';
 
@@ -29,8 +33,10 @@ interface ChatItem {
 export default function ChatScreen({ navigation }: TabNavigationProps<'Chat'>) {
   const { user } = useAuth();
   const [chats, setChats] = useState<ChatItem[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [communityExpanded, setCommunityExpanded] = useState(true);
+  const [animatedHeight] = useState(new Animated.Value(1));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -64,6 +70,97 @@ export default function ChatScreen({ navigation }: TabNavigationProps<'Chat'>) {
       lawyerId: chat.lawyerId,
       clientId: chat.clientId,
     });
+  };
+
+  const handleCommunityPress = (communityType: 'lawyer' | 'client' | 'common', communityName: string) => {
+    navigation.navigate('Community', {
+      communityType,
+      communityName,
+    });
+  };
+
+  const getCommunityAccess = () => {
+    const userType = user?.userType;
+    return {
+      lawyer: userType === 'lawyer',
+      client: userType === 'client',
+      common: true,
+    };
+  };
+
+  const toggleCommunitySection = () => {
+    const toValue = communityExpanded ? 0 : 1;
+    setCommunityExpanded(!communityExpanded);
+    
+    Animated.timing(animatedHeight, {
+      toValue,
+      duration: 300,
+      useNativeDriver: false,
+    }).start();
+  };
+
+  const renderCommunitySection = () => {
+    const access = getCommunityAccess();
+    
+    return (
+      <View style={styles.communitySection}>
+        <TouchableOpacity 
+          style={styles.sectionHeader}
+          onPress={toggleCommunitySection}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.sectionTitle}>社区</Text>
+          <Ionicons 
+            name={communityExpanded ? "chevron-up" : "chevron-down"} 
+            size={20} 
+            color={COLORS.text.secondary} 
+          />
+        </TouchableOpacity>
+        
+        <Animated.View 
+          style={[
+            styles.communityCards,
+            {
+              maxHeight: animatedHeight.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, 500], // Adjust based on actual content height
+              }),
+              opacity: animatedHeight,
+            }
+          ]}
+        >
+          <CommunityCard
+            title="律师社区"
+            description="专业律师交流平台，分享法律见解和执业经验"
+            icon="briefcase"
+            memberCount={1250}
+            postCount={3420}
+            onPress={() => handleCommunityPress('lawyer', '律师社区')}
+            disabled={!access.lawyer}
+          />
+          
+          <CommunityCard
+            title="用户社区"
+            description="用户交流平台，分享法律咨询经验和心得"
+            icon="people"
+            memberCount={5680}
+            postCount={8920}
+            onPress={() => handleCommunityPress('client', '用户社区')}
+            disabled={!access.client}
+          />
+          
+          <CommunityCard
+            title="共同社区"
+            description="律师与用户共同交流的开放平台"
+            icon="globe"
+            memberCount={6930}
+            postCount={12340}
+            onPress={() => handleCommunityPress('common', '共同社区')}
+            disabled={!access.common}
+          />
+        </Animated.View>
+      </View>
+    );
   };
 
   const renderChatItem = ({ item }: { item: ChatItem }) => (
@@ -104,37 +201,43 @@ export default function ChatScreen({ navigation }: TabNavigationProps<'Chat'>) {
         <Text style={styles.title}>消息</Text>
       </View>
 
-      {loading && !refreshing ? (
-        <LoadingSpinner text="加载中..." />
-      ) : error ? (
-        <EmptyState
-          icon="alert-circle"
-          title="加载失败"
-          message={error}
-          actionText="重试"
-          onAction={loadChats}
-        />
-      ) : chats.length === 0 ? (
-        <EmptyState
-          icon="chatbubbles-outline"
-          title="暂无消息"
-          message="您还没有任何聊天记录"
-        />
-      ) : (
-        <FlatList
-          data={chats}
-          renderItem={renderChatItem}
-          keyExtractor={(item) => item.id}
-          style={styles.chatList}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-              colors={[COLORS.primary]}
+      <View style={styles.content}>
+        {renderCommunitySection()}
+        
+        <View style={styles.chatSection}>
+          {loading && !refreshing ? (
+            <LoadingSpinner text="加载中..." />
+          ) : error ? (
+            <EmptyState
+              icon="alert-circle"
+              title="加载失败"
+              message={error}
+              actionText="重试"
+              onAction={loadChats}
             />
-          }
-        />
-      )}
+          ) : chats.length === 0 ? (
+            <EmptyState
+              icon="chatbubbles-outline"
+              title="暂无消息"
+              message="您还没有任何聊天记录"
+            />
+          ) : (
+            <FlatList
+              data={chats}
+              renderItem={renderChatItem}
+              keyExtractor={(item) => item.id}
+              style={styles.chatList}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={handleRefresh}
+                  colors={[COLORS.primary]}
+                />
+              }
+            />
+          )}
+        </View>
+      </View>
     </View>
   );
 }
@@ -154,9 +257,35 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: COLORS.text.primary,
   },
+  content: {
+    flex: 1,
+  },
+  communitySection: {
+    backgroundColor: COLORS.background.primary,
+    padding: SPACING.lg,
+    marginBottom: SPACING.md,
+  },
+  chatSection: {
+    flex: 1,
+    backgroundColor: COLORS.background.primary,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: SPACING.md,
+  },
+  sectionTitle: {
+    fontSize: FONT_SIZES.lg,
+    fontWeight: 'bold',
+    color: COLORS.text.primary,
+  },
+  communityCards: {
+    overflow: 'hidden',
+  },
   chatList: {
     backgroundColor: COLORS.background.primary,
-    marginTop: SPACING.md,
+    paddingHorizontal: SPACING.lg,
   },
   chatItem: {
     flexDirection: 'row',

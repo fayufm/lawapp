@@ -82,11 +82,36 @@ export default function PrivacyPolicyScreen({ navigation }: NavigationProps<'Pri
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>6. 联系我们</Text>
+          <Text style={styles.sectionTitle}>6. 平台服务费</Text>
+          <Text style={styles.text}>
+            本平台仅收取交易手续费，具体标准如下：
+            {'\n'}• 交易金额100万元以内：收取0.07%手续费
+            {'\n'}• 交易金额100-500万元：收取0.05%手续费
+            {'\n'}• 交易金额500万元以上：收取0.02%手续费
+            {'\n'}• 律师与客户之间的咨询费用由双方自行协商
+            {'\n'}• 平台不参与律师服务定价，仅提供交易中介服务
+          </Text>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>7. 免责声明</Text>
+          <Text style={styles.text}>
+            重要声明：
+            {'\n'}• 本应用提供的法律信息仅供参考，不构成正式法律建议
+            {'\n'}• 具体案件处理需咨询专业律师并签署正式委托协议
+            {'\n'}• 平台不对咨询结果的准确性和完整性承担法律责任
+            {'\n'}• 用户应根据实际情况谨慎采纳建议
+            {'\n'}• 紧急法律事务请直接联系当地司法机关
+          </Text>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>8. 联系我们</Text>
           <Text style={styles.text}>
             如有隐私相关问题，请联系：
             {'\n'}邮箱：privacy@lawapp.com
             {'\n'}电话：400-123-4567
+            {'\n'}地址：北京市朝阳区法律服务大厦
           </Text>
         </View>
       </View>

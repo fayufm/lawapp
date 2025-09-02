@@ -21,11 +21,11 @@ export default function AboutScreen({ navigation }: NavigationProps<'About'>) {
   };
 
   const handleOpenPrivacyPolicy = () => {
-    Linking.openURL('https://www.lawapp.com/privacy');
+    navigation.navigate('PrivacyPolicy');
   };
 
   const handleOpenTerms = () => {
-    Linking.openURL('https://www.lawapp.com/terms');
+    navigation.navigate('TermsOfService');
   };
 
   return (

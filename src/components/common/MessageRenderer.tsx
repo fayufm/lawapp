@@ -17,7 +17,7 @@ interface MessageRendererProps {
   isMyMessage: boolean;
 }
 
-export const MessageRenderer: React.FC<MessageRendererProps> = ({
+const MessageRenderer: React.FC<MessageRendererProps> = ({
   message,
   isMyMessage,
 }) => {
@@ -158,6 +158,8 @@ export const MessageRenderer: React.FC<MessageRendererProps> = ({
     </View>
   );
 };
+
+export default MessageRenderer;
 
 const styles = StyleSheet.create({
   contentContainer: {

@@ -11,7 +11,8 @@ import {
 import * as SecureStore from 'expo-secure-store';
 import { Ionicons } from '@expo/vector-icons';
 import { NavigationProps } from '../types';
-import { Card, Button } from '../components/common';
+import Card from '../components/common/Card';
+import Button from '../components/common/Button';
 import { FONT_SIZES, SPACING } from '../constants';
 import { useTheme } from '../contexts/ThemeContext';
 import { DataPersistence } from '../utils/storageUtils';
@@ -351,7 +352,7 @@ export default function SettingsScreen({ navigation }: NavigationProps<'Settings
         
         <TouchableOpacity 
           style={styles.menuItem}
-          onPress={() => navigation.navigate('UserAgreement')}
+          onPress={() => navigation.navigate('TermsOfService')}
         >
           <View style={styles.menuItemContent}>
             <Ionicons name="document-text-outline" size={20} color={colors.text.secondary} />

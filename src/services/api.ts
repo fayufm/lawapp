@@ -1,8 +1,9 @@
 // API 服务层
-import { User, LawyerProfile, ClientProfile, ConsultationRequest, Message } from '../types';
-import { API_ENDPOINTS } from '../constants';
-import { NetworkManager, withRetry, OfflineCache } from '../utils/networkUtils';
-import { SecureStorageManager, LocalStorageManager } from '../utils/storageUtils';
+import { LawyerProfile, ConsultationRequest, User } from '../types';
+import { NetworkManager } from '../utils/networkUtils';
+import { errorLogger } from '../utils/errorLogger';
+import { lawyerCacheManager } from '../utils/cacheOptimization';
+import { cached } from '../utils/cacheOptimization';
 
 // 模拟 API 延迟
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));

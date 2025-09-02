@@ -9,7 +9,7 @@ interface CardProps {
   shadow?: boolean;
 }
 
-export const Card: React.FC<CardProps> = ({
+const Card: React.FC<CardProps> = ({
   children,
   style,
   padding = 'lg',
@@ -35,13 +35,15 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border.light,
   },
   shadow: {
-    shadowColor: '#000',
+    shadowColor: 'transparent',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 0,
     },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    elevation: 0,
   },
 });
+
+export default Card;

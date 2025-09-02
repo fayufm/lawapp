@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Button } from './Button';
+import Button from './Button';
 import { COLORS, FONT_SIZES, SPACING } from '../../constants';
 
 interface EmptyStateProps {
@@ -12,7 +12,7 @@ interface EmptyStateProps {
   onAction?: () => void;
 }
 
-export const EmptyState: React.FC<EmptyStateProps> = ({
+const EmptyState: React.FC<EmptyStateProps> = ({
   icon = 'document-outline',
   title,
   message,
@@ -62,3 +62,5 @@ const styles = StyleSheet.create({
     minWidth: 120,
   },
 });
+
+export default EmptyState;
