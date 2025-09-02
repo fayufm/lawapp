@@ -1,0 +1,6 @@
+{
+  "name": "expo-updates-null",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "Empty replacement for expo-updates to prevent IOException"
+}
